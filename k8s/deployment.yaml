@@ -1,0 +1,20 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: expense-ui
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: expense-ui
+  template:
+    metadata:
+      labels:
+        app: expense-ui
+    spec:
+      containers:
+      - name: expense-ui
+        image: expense-ui:latest
+        ports:
+        - containerPort: 5000
